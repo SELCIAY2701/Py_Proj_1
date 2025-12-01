@@ -1,0 +1,93 @@
+students = {}       
+# 2D dictionary to store all students
+student_ids = set() # Set to store student IDs (unique)
+courses = ("ECE", "MCA", "CSE", "AI", "CSD")
+
+def add_student():
+    sid = int(input("Enter student ID: "))
+    if sid in students:
+        print("Student already exists!")
+        return
+    
+    name = input("Enter student name: ")
+    age = int(input("Enter student age: "))
+    course = input("Enter student course: ")
+
+    if course not in courses:
+        print("Invalid course! Choose from:", courses)
+        return
+
+    marks = float(input("Enter student marks: "))
+    
+    # Create student dictionary
+    student = {
+        "Name": name,
+        "Age": age,
+        "Course": course,
+        "Marks": marks
+    }
+    
+    students[sid] = student
+    student_ids.add(sid)
+    print("Student added successfully!\n")
+
+
+def view_student():
+    if not students:
+        print("No student records available.\n")
+        return
+    
+    print("\n--- All Students ---")
+    for sid, details in students.items():
+        print(f"ID: {sid}, Name: {details['Name']}, Age: {details['Age']}, Course: {details['Course']}, Marks: {details['Marks']}")
+    print()
+
+
+def search_student():
+    sid = int(input("Enter student ID to search: "))
+    if sid in students:
+        s = students[sid]
+        print("\n--- Student Found ---")
+        print(f"ID: {sid}")
+        print(f"Name: {s['Name']}")
+        print(f"Age: {s['Age']}")
+        print(f"Course: {s['Course']}")
+        print(f"Marks: {s['Marks']}\n")
+    else:
+        print("Student not found!\n")
+
+
+def delete_student():
+    sid = int(input("Enter student ID to delete: "))
+    if sid in students:
+        del students[sid]
+        student_ids.discard(sid)
+        print("Student deleted successfully.\n")
+    else:
+        print("Student not found!\n")
+
+
+# Main Program Loop
+while True:
+    print("--- Student Record Management System ---")
+    print("1. Add Student")
+    print("2. View All Students")
+    print("3. Search Student")
+    print("4. Delete Student")
+    print("5. Exit Program")
+
+    ch = int(input("Enter your choice (1-5): "))
+
+    if ch == 1:
+        add_student()
+    elif ch == 2:
+        view_student()
+    elif ch == 3:
+        search_student()
+    elif ch == 4:
+        delete_student()
+    elif ch == 5:
+        print("Exiting the program...")
+        break
+    else:
+        print("Invalid choice! Please enter a number between 1 and 5.\n")
